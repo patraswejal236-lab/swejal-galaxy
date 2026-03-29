@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swejal's GALAXY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Audiowide&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: black;
+    color: #00f7ff;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Audiowide', cursive;
+    font-size: 20px;
+    z-index: 10;
+    animation: fadeOut 3s forwards 2s;
+}
+
+@keyframes fadeOut {
+    to {opacity: 0; visibility: hidden;}
+}
+
+/* Galaxy Background */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+    animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(0.9);}
+    to {opacity:1; transform:scale(1);}
+}
+
+/* Enable scroll for screen2 */
+#screen2 {
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+/* Card */
+.card {
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #00f7ff;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+}
+
+/* Title */
+.title {
+    font-family: 'Audiowide', cursive;
+    font-size: 26px;
+    text-shadow: 0 0 15px #00f7ff;
+}
+
+/* Buttons */
+.btn {
+    margin: 10px;
+    padding: 12px 25px;
+    border: 2px solid #00f7ff;
+    background: transparent;
+    color: #00f7ff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00f7ff;
+    color: black;
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+/* Poem */
+.poem {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    color: #e6e6e6;
+    min-height: 140px;
+    white-space: pre-line;
+    margin-top: 10px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+/* Image */
+.media {
+    margin-top: 15px;
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+/* Countdown */
+.countdown {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: cyan;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {transform: translateY(100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">🚀 Entering Swejal's Galaxy... ✨</div>
+
+<canvas id="galaxy"></canvas>
+
+<audio id="click">
+<source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+<div class="card">
+    <div class="title">⚡ Swejal's GALAXY ⚡</div>
+    <p>🌌 The Final Photoshoot 🌌</p>
+
+    <h3>Are you excited? 😄</h3>
+    <p>Enter Input (NOT Gate)</p>
+
+    <button class="btn" onclick="logic(0)">0</button>
+    <button class="btn" onclick="logic(1)">1</button>
+
+    <p style="font-size:12px;">NOT Gate → Output = Input'</p>
+</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+<div class="card">
+
+<h2 class="title">🚀 Welcome to Swejal's GALAXY ✨</h2>
+
+<div id="poem" class="poem"></div>
+
+<p>📅 30th March 2026 ⭐</p>
+<p>⏰ 4:00 PM 😊</p>
+<p>📍 E-Learning Center 💙</p>
+
+<!-- YOUR IMAGE HERE -->
+<img src="galaxy.png" class="media">
+
+<div class="countdown" id="timer"></div>
+
+</div>
+</div>
+
+<script>
+// SOUND
+function sound(){
+    document.getElementById("click").play();
+}
+
+// NOT LOGIC
+function logic(input){
+    sound();
+    let output = input === 0 ? 1 : 0;
+
+    if(output === 1){
+        document.getElementById("screen1").classList.remove("active");
+        document.getElementById("screen2").classList.add("active");
+        typePoem();
+        confetti();
+    } else {
+        alert("Access Denied 😎");
+    }
+}
+
+// POEM
+const poemText = `✨ The lab lights dim, the final code is run,
+But the brightest spark has only just begun 💫
+We stood as resistors against the stress and strain,
+And shared the voltage of the sun and rain ⚡
+To friends who stayed through every noisy trace,
+And juniors now who take our empty space 💙
+
+⭐ One last click to freeze the shifting light,
+Before we drift into the velvet night 🌙
+Different paths, yet one synchronized heart,
+A perfect circuit, even as we part ❤️`;
+
+// TYPEWRITER
+function typePoem(){
+    let i = 0;
+    function typing(){
+        if(i < poemText.length){
+            document.getElementById("poem").innerHTML += poemText.charAt(i);
+            i++;
+            setTimeout(typing, 30);
+        }
+    }
+    typing();
+}
+
+// CONFETTI
+function confetti(){
+    for(let i=0;i<40;i++){
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100+"%";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+// COUNTDOWN
+let eventDate = new Date("March 30, 2026 16:00:00").getTime();
+setInterval(()=>{
+    let now = new Date().getTime();
+    let d = eventDate-now;
+    let days = Math.floor(d/(1000*60*60*24));
+    let hrs = Math.floor((d/(1000*60*60))%24);
+    let min = Math.floor((d/(1000*60))%60);
+    document.getElementById("timer").innerHTML =
+    "⏳ "+days+"d "+hrs+"h "+min+"m";
+},1000);
+
+// GALAXY BACKGROUND
+let canvas = document.getElementById("galaxy");
+let ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<200;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+        s.y+=0.5;
+        if(s.y>canvas.height) s.y=0;
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
